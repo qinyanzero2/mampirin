@@ -11,9 +11,14 @@
         return;
       }
       var tema = btn.getAttribute("data-wa") || "";
-      var pesan = tema
-        ? "Halo Mampirin, saya mau pesan undangan digital tema " + tema + ". Mohon info langkah berikutnya ya."
-        : "Halo Mampirin, saya mau pesan undangan digital. Mohon info langkah berikutnya ya.";
+      var pesan;
+      if (tema.indexOf("paket ") === 0) {
+        pesan = "Halo Mampirin, saya mau pesan undangan digital " + tema + ". Mohon info langkah berikutnya ya.";
+      } else if (tema) {
+        pesan = "Halo Mampirin, saya mau pesan undangan digital tema " + tema + ". Mohon info langkah berikutnya ya.";
+      } else {
+        pesan = "Halo Mampirin, saya mau pesan undangan digital. Mohon info langkah berikutnya ya.";
+      }
       window.open("https://wa.me/" + waNumber + "?text=" + encodeURIComponent(pesan), "_blank", "noopener");
     });
   });
