@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-labelledby="t d">
+<title id="t">Pratinjau undangan tema Gen Z Raka dan Nara</title>
+<desc id="d">Sampul undangan gelap sticker-pop di dalam bingkai ponsel dengan stiker dan foto polaroid.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#191430"/><stop offset=".55" stop-color="#2b1450"/><stop offset="1" stop-color="#0e2a4a"/></linearGradient>
+<radialGradient id="glow1"><stop offset="0" stop-color="#ff7aa2" stop-opacity=".55"/><stop offset="1" stop-color="#ff7aa2" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow2"><stop offset="0" stop-color="#00d1ff" stop-opacity=".45"/><stop offset="1" stop-color="#00d1ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="photo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd93d"/><stop offset=".55" stop-color="#ff7aa2"/><stop offset="1" stop-color="#7b5cff"/></linearGradient>
+<clipPath id="screen"><rect x="292" y="52" width="216" height="456" rx="30"/></clipPath>
+</defs>
+<rect width="800" height="560" fill="url(#bg)"/>
+<circle cx="130" cy="90" r="190" fill="url(#glow1)"/><circle cx="690" cy="480" r="210" fill="url(#glow2)"/>
+<g fill="#ffffff" opacity=".85"><circle cx="90" cy="150" r="4"/><circle cx="180" cy="420" r="5"/><circle cx="660" cy="120" r="4"/><circle cx="725" cy="300" r="5"/><circle cx="610" cy="470" r="4"/><path d="M120 300l7 16 16 7-16 7-7 16-7-16-16-7 16-7z"/><path d="M690 190l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/></g>
+<!-- polaroid kiri -->
+<g transform="rotate(-9 165 300)">
+<rect x="82" y="205" width="166" height="205" rx="8" fill="#fff"/>
+<rect x="96" y="219" width="138" height="138" fill="url(#photo)"/>
+<circle cx="150" cy="272" r="24" fill="#ffe3c2"/><path d="M118 357c4-38 22-56 32-56s28 18 32 56z" fill="#20204a"/>
+<circle cx="198" cy="272" r="24" fill="#ffd9bd"/><path d="M174 250c8-20 42-20 48 4 3 14-3 30-8 38-2-16-8-24-16-24s-14 8-16 24c-6-10-11-28-8-42z" fill="#3a2417"/><path d="M166 357c4-38 22-56 32-56s28 18 32 56z" fill="#ff7aa2"/>
+<text x="165" y="392" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#333">raka + nara ♡</text>
+</g>
+<!-- polaroid kanan -->
+<g transform="rotate(8 645 285)">
+<rect x="565" y="190" width="160" height="198" rx="8" fill="#fff"/>
+<rect x="578" y="203" width="134" height="132" fill="#14102b"/>
+<circle cx="645" cy="258" r="42" fill="none" stroke="#ffd93d" stroke-width="5"/><circle cx="645" cy="258" r="31" fill="none" stroke="#ff7aa2" stroke-width="4"/>
+<path d="M645 228l8 20 21 2-16 14 5 21-18-12-18 12 5-21-16-14 21-2z" fill="#ffd93d"/>
+<text x="645" y="368" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#333">save the date!</text>
+</g>
+<!-- ponsel -->
+<rect x="282" y="40" width="236" height="480" rx="40" fill="#0b0b14" stroke="#4a3577" stroke-width="4"/>
+<g clip-path="url(#screen)">
+<rect x="292" y="52" width="216" height="456" fill="#171236"/>
+<circle cx="330" cy="110" r="90" fill="url(#glow1)"/><circle cx="480" cy="470" r="100" fill="url(#glow2)"/>
+<rect x="372" y="64" width="56" height="9" rx="4.5" fill="#000"/>
+<g transform="rotate(-8 352 128)"><rect x="302" y="112" width="100" height="32" rx="16" fill="#ffd93d"/><text x="352" y="134" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="900" fill="#231a00">gas nikah!</text></g>
+<text x="400" y="188" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" letter-spacing="4" fill="#b9b2d9">THE WEDDING OF</text>
+<g transform="rotate(-3 400 250)" font-family="Segoe UI,Arial,sans-serif" font-weight="900" fill="#fff" text-anchor="middle">
+<text x="400" y="242" font-size="46">Raka</text>
+<text x="400" y="282" font-size="30" fill="#ff7aa2">&amp;</text>
+<text x="400" y="330" font-size="46">Nara</text>
+</g>
+<text x="400" y="368" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#d9d2ff">Sabtu · 14 . 02 . 2027</text>
+<text x="400" y="406" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#b9b2d9">Kepada Bapak/Ibu/Saudara/i</text>
+<text x="400" y="430" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="800" fill="#fff">Nama Tamu</text>
+<rect x="332" y="448" width="136" height="40" rx="20" fill="#ffd93d"/>
+<text x="400" y="474" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="900" fill="#231a00">Buka Undangan</text>
+<g transform="rotate(7 468 392)"><rect x="414" y="378" width="108" height="28" rx="14" fill="#ff7aa2"/><text x="468" y="397" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" fill="#fff">sticker-pop ✦</text></g>
+</g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-labelledby="t d">
+<title id="t">Pratinjau undangan tema Chibi Lucu Mika dan Dimas</title>
+<desc id="d">Sampul undangan pastel dengan dua karakter chibi original di dalam bingkai ponsel.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9e8"/><stop offset=".52" stop-color="#d9f4e3"/><stop offset="1" stop-color="#e3dcff"/></linearGradient>
+<clipPath id="screen"><rect x="292" y="52" width="216" height="456" rx="30"/></clipPath>
+</defs>
+<rect width="800" height="560" fill="url(#bg)"/>
+<g opacity=".9">
+<circle cx="120" cy="110" r="46" fill="#fff" opacity=".55"/><circle cx="170" cy="95" r="34" fill="#fff" opacity=".55"/>
+<circle cx="660" cy="440" r="52" fill="#fff" opacity=".5"/><circle cx="715" cy="420" r="36" fill="#fff" opacity=".5"/>
+<path d="M140 330c-26-30-70-8-58 24 8 22 38 34 58 52 20-18 50-30 58-52 12-32-32-54-58-24z" fill="#ff8fb5"/>
+<path d="M655 150c-20-23-54-6-45 19 6 17 29 26 45 40 16-14 39-23 45-40 9-25-25-42-45-19z" fill="#ffb3cd"/>
+<g fill="#fff"><path d="M210 460l6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/><path d="M600 90l6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/><circle cx="90" cy="230" r="6"/><circle cx="720" cy="280" r="6"/></g>
+</g>
+<!-- ponsel -->
+<rect x="282" y="40" width="236" height="480" rx="40" fill="#fff" stroke="#f3b8d2" stroke-width="4"/>
+<g clip-path="url(#screen)">
+<rect x="292" y="52" width="216" height="456" fill="#fff5f9"/>
+<circle cx="322" cy="120" r="58" fill="#ffd9e8"/><circle cx="492" cy="450" r="70" fill="#e3dcff"/><circle cx="500" cy="130" r="42" fill="#d9f4e3"/>
+<rect x="372" y="64" width="56" height="9" rx="4.5" fill="#e8c9da"/>
+<text x="400" y="116" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="14" letter-spacing="3" fill="#9a7fa8">THE WEDDING OF</text>
+<g font-family="Segoe UI,Arial,sans-serif" font-weight="900" fill="#5c4468" text-anchor="middle">
+<text x="400" y="162" font-size="33">Mika <tspan fill="#ff8fb5">&amp;</tspan> Dimas</text>
+</g>
+<!-- chibi Mika -->
+<g>
+<path d="M318 330c0-52 18-78 42-78s42 26 42 78l-14 10c-4-30-14-44-28-44s-24 14-28 44z" fill="#6b4a7a"/>
+<circle cx="360" cy="300" r="40" fill="#ffe3d3"/>
+<path d="M320 292c2-34 20-50 40-50s38 16 40 50c-12-18-24-26-40-26s-28 8-40 26z" fill="#6b4a7a"/>
+<circle cx="396" cy="252" r="12" fill="#ff8fb5"/><circle cx="396" cy="252" r="5" fill="#ffd93d"/>
+<circle cx="345" cy="302" r="4.5" fill="#333"/><circle cx="375" cy="302" r="4.5" fill="#333"/>
+<ellipse cx="333" cy="316" rx="8" ry="5" fill="#ffb3cd"/><ellipse cx="387" cy="316" rx="8" ry="5" fill="#ffb3cd"/>
+<path d="M352 316q8 7 16 0" fill="none" stroke="#c2607f" stroke-width="3" stroke-linecap="round"/>
+<path d="M360 338l-30 62h60z" fill="#fff" stroke="#f3b8d2" stroke-width="3"/>
+<path d="M344 366h32l6 34h-44z" fill="#ffd9e8"/>
+<circle cx="360" cy="352" r="7" fill="#ff8fb5"/>
+</g>
+<!-- chibi Dimas -->
+<g>
+<circle cx="446" cy="300" r="40" fill="#ffd9bd"/>
+<path d="M406 294c0-36 18-54 40-54s40 18 40 54c-10-20-22-30-40-30s-30 10-40 30z" fill="#3a2c22"/>
+<circle cx="431" cy="302" r="4.5" fill="#333"/><circle cx="461" cy="302" r="4.5" fill="#333"/>
+<ellipse cx="419" cy="316" rx="8" ry="5" fill="#ffb3cd"/><ellipse cx="473" cy="316" rx="8" ry="5" fill="#ffb3cd"/>
+<path d="M438 316q8 7 16 0" fill="none" stroke="#c2607f" stroke-width="3" stroke-linecap="round"/>
+<path d="M416 400v-46c0-12 13-20 30-20s30 8 30 20v46z" fill="#7fb8a4"/>
+<path d="M446 334l-10 22h20z" fill="#fff"/>
+<path d="M436 344l10 8 10-8-4 14h-12z" fill="#ff8fb5"/>
+</g>
+<path d="M403 286c-8-10-24-3-20 8 3 8 13 12 20 18 7-6 17-10 20-18 4-11-12-18-20-8z" fill="#ff8fb5"/>
+<text x="400" y="436" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#9a7fa8">Sabtu · 14 . 02 . 2027</text>
+<rect x="332" y="450" width="136" height="40" rx="20" fill="#ff8fb5"/>
+<text x="400" y="476" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="900" fill="#5c1030">Buka Undangan</text>
+</g>
+</svg>

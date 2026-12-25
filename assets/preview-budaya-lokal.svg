@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-labelledby="t d">
+<title id="t">Pratinjau undangan tema Budaya Lokal Sekar dan Bagas</title>
+<desc id="d">Sampul undangan adat Jawa sogan cokelat dan emas dengan batik kawung dan gunungan di dalam bingkai ponsel.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2417"/><stop offset="1" stop-color="#1d1109"/></linearGradient>
+<pattern id="kawung" width="72" height="72" patternUnits="userSpaceOnUse">
+<g fill="none" stroke="#d4af37" stroke-opacity=".4" stroke-width="2">
+<ellipse cx="36" cy="14" rx="13" ry="20"/><ellipse cx="36" cy="58" rx="13" ry="20"/>
+<ellipse cx="14" cy="36" rx="20" ry="13"/><ellipse cx="58" cy="36" rx="20" ry="13"/>
+<circle cx="36" cy="36" r="5"/>
+</g></pattern>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d98c"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#a87f24"/></linearGradient>
+<clipPath id="screen"><rect x="292" y="52" width="216" height="456" rx="30"/></clipPath>
+</defs>
+<rect width="800" height="560" fill="url(#bg)"/>
+<rect width="800" height="560" fill="url(#kawung)"/>
+<!-- gunungan kiri kanan -->
+<g fill="url(#gold)" opacity=".9">
+<path d="M150 470 L150 300 Q150 210 205 130 Q260 210 260 300 L260 470 Q205 440 150 470Z"/>
+<path d="M540 470 L540 300 Q540 210 595 130 Q650 210 650 300 L650 470 Q595 440 540 470Z"/>
+</g>
+<g fill="none" stroke="#5a3d1c" stroke-width="4" opacity=".75">
+<path d="M172 452 L172 305 Q172 235 205 180 Q238 235 238 305 L238 452"/>
+<path d="M562 452 L562 305 Q562 235 595 180 Q628 235 628 305 L628 452"/>
+<circle cx="205" cy="330" r="26"/><circle cx="595" cy="330" r="26"/>
+<path d="M205 300v60M175 330h60M595 300v60M565 330h60"/>
+</g>
+<g fill="#f7e7c3"><circle cx="205" cy="150" r="7"/><circle cx="595" cy="150" r="7"/><circle cx="120" cy="120" r="4"/><circle cx="680" cy="120" r="4"/></g>
+<!-- ponsel -->
+<rect x="282" y="40" width="236" height="480" rx="40" fill="#160d06" stroke="#8a6420" stroke-width="4"/>
+<g clip-path="url(#screen)">
+<rect x="292" y="52" width="216" height="456" fill="#2c1a0e"/>
+<rect x="292" y="52" width="216" height="456" fill="url(#kawung)" opacity=".55"/>
+<rect x="372" y="64" width="56" height="9" rx="4.5" fill="#000"/>
+<rect x="306" y="88" width="188" height="392" rx="18" fill="none" stroke="#d4af37" stroke-width="2"/>
+<rect x="314" y="96" width="172" height="376" rx="14" fill="none" stroke="#d4af37" stroke-opacity=".55"/>
+<!-- gunungan kecil -->
+<path d="M400 116 Q430 152 430 196 L430 214 Q400 200 370 214 L370 196 Q370 152 400 116Z" fill="url(#gold)"/>
+<circle cx="400" cy="182" r="13" fill="none" stroke="#5a3d1c" stroke-width="3"/>
+<path d="M400 166v32M384 182h32" stroke="#5a3d1c" stroke-width="3"/>
+<text x="400" y="246" text-anchor="middle" font-family="Georgia,serif" font-size="13" letter-spacing="3" fill="#d8bd8f">PAWIWAHAN</text>
+<g font-family="Georgia,serif" fill="#f7e7c3" text-anchor="middle">
+<text x="400" y="292" font-size="38">Sekar</text>
+<text x="400" y="324" font-size="24" fill="#d4af37">&amp;</text>
+<text x="400" y="366" font-size="38">Bagas</text>
+</g>
+<text x="400" y="394" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#d8bd8f">Sabtu, 14 Februari 2027</text>
+<text x="400" y="420" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#d8bd8f">Katur dhumateng · Nama Tamu</text>
+<rect x="332" y="434" width="136" height="36" rx="18" fill="url(#gold)"/>
+<text x="400" y="457" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#2c1d00">Buka Undangan</text>
+</g>
+</svg>
