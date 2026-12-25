@@ -1,0 +1,33 @@
+/* Animasi katalog Mampirin. Hapus 2 baris anim.* di index.html untuk mematikan. */
+section[id]{scroll-margin-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){
+  .anim .hero{position:relative;isolation:isolate;overflow:hidden}
+  .anim .hero .wrap>*{animation:naik .7s cubic-bezier(.2,.8,.2,1) backwards}
+  .anim .hero h1{animation-delay:.1s}
+  .anim .hero p{animation-delay:.35s}
+  .anim .hero .btn{animation-delay:.6s}
+  .anim .hero .btn-ghost{animation-delay:.75s}
+  .hias{position:absolute;z-index:-1;pointer-events:none;opacity:.55;line-height:1;
+    animation:layang 6s ease-in-out infinite alternate}
+
+  .anim .muncul{opacity:0}
+  .anim .muncul.tampil{opacity:1;animation:naik .6s cubic-bezier(.2,.8,.2,1) backwards}
+
+  .card,.price-card{transition:transform .3s,box-shadow .3s,border-color .3s}
+  .card:active{transform:translateY(-3px)}
+  .card .preview-img{transition:transform .5s}
+  .card:active .preview-img{transform:scale(1.05)}
+  @media (hover:hover){
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(0,0,0,.4)}
+    .card:hover .preview-img{transform:scale(1.05)}
+    .price-card:hover{transform:translateY(-4px)}
+  }
+  .anim .promo-label{animation:denyut 2.8s ease-in-out infinite}
+  .btn:active{transform:translateY(1px) scale(.95);box-shadow:0 2px 8px rgba(0,0,0,.3);transition-duration:.06s}
+  .anim section.tujuan h2{animation:sorot 1s ease-out}
+}
+@keyframes naik{from{opacity:0;transform:translateY(22px)}}
+@keyframes layang{to{transform:translateY(-14px) rotate(14deg)}}
+@keyframes denyut{50%{transform:scale(1.015);box-shadow:0 0 16px rgba(255,122,162,.35)}}
+@keyframes sorot{35%{color:var(--accent);transform:scale(1.06)}}
