@@ -5,4 +5,4 @@
 // Selama masih kosong, tombol pesan menampilkan pemberitahuan
 // "Nomor WhatsApp segera hadir".
 // ============================================================
-window.MAMPIRIN_WA_NUMBER = "";
+window.MAMPIRIN_WA_NUMBER = "6282225111747";
