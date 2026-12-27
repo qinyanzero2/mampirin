@@ -182,6 +182,26 @@ body.tema-chibi form.rsvp input,body.tema-chibi form.rsvp select,body.tema-chibi
 body.tema-chibi #music-toggle{background:#fff;color:#5c4468}
 body.tema-chibi .demo-note{background:#fff0f6}
 
+/* Tema Elegan Emas Putih */
+body.tema-elegan{--inv-bg:#fbf7ef;--inv-card:#fffdf8;--inv-text:#43382c;--inv-muted:#8a7a67;
+  --inv-accent:#b98a2f;--inv-line:#e7d8bd;font-family:Georgia,"Times New Roman",serif}
+body.tema-elegan #cover{background:
+  radial-gradient(circle at 12% 12%,rgba(255,255,255,.95) 0 54px,transparent 55px),
+  radial-gradient(circle at 88% 88%,rgba(217,185,106,.28) 0 70px,transparent 71px),
+  linear-gradient(160deg,#fffaf0,#f4e7cb)}
+body.tema-elegan #cover .inner{background:rgba(255,253,248,.82);border:1px solid #d9b96a;
+  outline:1px solid rgba(185,138,47,.35);outline-offset:7px;border-radius:28px;padding:34px 28px;
+  box-shadow:0 24px 60px rgba(122,90,32,.16)}
+body.tema-elegan #cover h1{font-weight:500;letter-spacing:.01em}
+body.tema-elegan .btn-open{background:linear-gradient(135deg,#e6c878,#b98a2f);color:#3a2a08}
+body.tema-elegan .couple .initial{background:linear-gradient(135deg,#f0d99a,#b98a2f);color:#3a2a08}
+body.tema-elegan .ornamen{color:var(--inv-accent);letter-spacing:.5em;margin:10px 0}
+body.tema-elegan .event,body.tema-elegan .couple .person,body.tema-elegan .countdown .cell,
+body.tema-elegan .gallery figure{box-shadow:0 10px 28px rgba(122,90,32,.10)}
+body.tema-elegan form.rsvp input,body.tema-elegan form.rsvp select,body.tema-elegan form.rsvp textarea{background:#fff}
+body.tema-elegan #music-toggle{background:#fffdf8;color:#43382c}
+body.tema-elegan .demo-note{background:#fff7e6}
+
 @media (max-width:560px){
   .btn-ghost{margin-left:0;margin-top:10px}
   .couple{grid-template-columns:1fr}
