@@ -6,3 +6,5 @@
 // "Nomor WhatsApp segera hadir".
 // ============================================================
 window.SEKARA_WA_NUMBER = "6282225111747";
+// Alias kompatibilitas untuk cache lama; nomornya tetap sama.
+window.MAMPIRIN_WA_NUMBER = window.SEKARA_WA_NUMBER;

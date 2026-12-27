@@ -2,7 +2,7 @@
   "use strict";
 
   // ---------- Tombol WhatsApp ----------
-  var waNumber = (window.SEKARA_WA_NUMBER || "").replace(/[^0-9]/g, "");
+  var waNumber = (window.SEKARA_WA_NUMBER || window.MAMPIRIN_WA_NUMBER || "").replace(/[^0-9]/g, "");
   document.querySelectorAll("[data-wa]").forEach(function (btn) {
     btn.addEventListener("click", function (e) {
       e.preventDefault();
