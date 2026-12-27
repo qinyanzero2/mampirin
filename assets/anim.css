@@ -1,4 +1,4 @@
-/* Animasi katalog Mampirin. Hapus 2 baris anim.* di index.html untuk mematikan. */
+/* Animasi katalog SEKARA. Hapus 2 baris anim.* di index.html untuk mematikan. */
 section[id]{scroll-margin-top:80px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (prefers-reduced-motion:no-preference){

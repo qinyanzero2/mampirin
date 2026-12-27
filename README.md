@@ -1,7 +1,7 @@
-# Mampirin — Katalog Undangan Digital
+# SEKARA — Katalog Undangan Digital
 
-Situs statis katalog jasa undangan digital **Mampirin** (nama sementara,
-domain belum dibeli; sementara dihosting gratis di GitHub Pages).
+Situs statis katalog jasa undangan digital **SEKARA**, live di
+https://sekara.web.id/ dan dihosting gratis di GitHub Pages.
 
 ## Isi
 
@@ -20,9 +20,11 @@ domain belum dibeli; sementara dihosting gratis di GitHub Pages).
 - Form RSVP di halaman contoh adalah **demo** dan tidak menyimpan data.
   GitHub Pages hanya menampilkan halaman statis.
 - Nomor WhatsApp usaha diatur di `assets/config.js`
-  (`window.MAMPIRIN_WA_NUMBER`). Selama kosong, tombol pesan menampilkan
+  (`window.SEKARA_WA_NUMBER`). Selama kosong, tombol pesan menampilkan
   pemberitahuan "Nomor WhatsApp segera hadir".
 
 ## Paket contoh
 
 Dasar Rp49 ribu · Lengkap Rp99 ribu · Premium Rp149 ribu (sekali bayar).
+Promo 3 pelanggan pertama: Dasar Rp29 ribu · Lengkap Rp69 ribu ·
+Premium Rp99 ribu. Paket Custom mulai Rp249 ribu di luar promo.

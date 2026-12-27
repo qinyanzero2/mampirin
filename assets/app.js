@@ -2,22 +2,22 @@
   "use strict";
 
   // ---------- Tombol WhatsApp ----------
-  var waNumber = (window.MAMPIRIN_WA_NUMBER || "").replace(/[^0-9]/g, "");
+  var waNumber = (window.SEKARA_WA_NUMBER || "").replace(/[^0-9]/g, "");
   document.querySelectorAll("[data-wa]").forEach(function (btn) {
     btn.addEventListener("click", function (e) {
       e.preventDefault();
       if (!waNumber) {
-        showToast("Nomor WhatsApp segera hadir. Terima kasih sudah mampir!");
+        showToast("Nomor WhatsApp segera hadir. Terima kasih sudah berkunjung!");
         return;
       }
       var tema = btn.getAttribute("data-wa") || "";
       var pesan;
       if (tema.indexOf("paket ") === 0) {
-        pesan = "Halo Mampirin, saya mau pesan undangan digital " + tema + ". Mohon info langkah berikutnya ya.";
+        pesan = "Halo SEKARA, saya mau pesan undangan digital " + tema + ". Mohon info langkah berikutnya ya.";
       } else if (tema) {
-        pesan = "Halo Mampirin, saya mau pesan undangan digital tema " + tema + ". Mohon info langkah berikutnya ya.";
+        pesan = "Halo SEKARA, saya mau pesan undangan digital tema " + tema + ". Mohon info langkah berikutnya ya.";
       } else {
-        pesan = "Halo Mampirin, saya mau pesan undangan digital. Mohon info langkah berikutnya ya.";
+        pesan = "Halo SEKARA, saya mau pesan undangan digital. Mohon info langkah berikutnya ya.";
       }
       window.open("https://wa.me/" + waNumber + "?text=" + encodeURIComponent(pesan), "_blank", "noopener");
     });
@@ -38,7 +38,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3200);
   }
-  window.mampirinToast = showToast;
+  window.sekaraToast = showToast;
 
   // ---------- Nama tamu dari tautan (?to=Nama) ----------
   var params = new URLSearchParams(window.location.search);
