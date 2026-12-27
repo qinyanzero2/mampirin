@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-labelledby="t d">
+<title id="t">Pratinjau undangan tema Islami Elegan Zahra dan Ilham</title>
+<desc id="d">Sampul undangan hijau zamrud dengan lengkung mihrab, bulan sabit, dan bintang emas di dalam bingkai ponsel.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#17463a"/><stop offset=".55" stop-color="#0d2b24"/><stop offset="1" stop-color="#071a15"/>
+</linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#f2d98c"/><stop offset=".55" stop-color="#d4af37"/><stop offset="1" stop-color="#a87f24"/>
+</linearGradient>
+<pattern id="stars" width="72" height="72" patternUnits="userSpaceOnUse">
+<g fill="none" stroke="#d4af37" stroke-opacity=".28" stroke-width="1.6">
+<path d="M36 8 L43 29 L64 36 L43 43 L36 64 L29 43 L8 36 L29 29Z"/>
+<circle cx="36" cy="36" r="5"/>
+</g>
+</pattern>
+<clipPath id="screen"><rect x="292" y="52" width="216" height="456" rx="30"/></clipPath>
+</defs>
+<rect width="800" height="560" fill="url(#bg)"/>
+<rect width="800" height="560" fill="url(#stars)"/>
+<g fill="none" stroke="#d4af37" stroke-opacity=".55" stroke-width="2.5">
+<path d="M120 500 L120 300 Q120 190 205 105 Q290 190 290 300 L290 500"/>
+<path d="M510 500 L510 300 Q510 190 595 105 Q680 190 680 300 L680 500"/>
+</g>
+<g fill="url(#gold)" opacity=".92">
+<path d="M225 205 C190 228 172 258 172 292 C172 330 198 358 232 366 C205 378 166 362 152 326 C138 290 158 244 198 222 C207 217 216 211 225 205Z"/>
+<path d="M640 205 C605 228 587 258 587 292 C587 330 613 358 647 366 C620 378 581 362 567 326 C553 290 573 244 613 222 C622 217 631 211 640 205Z"/>
+</g>
+<g fill="#f2d98c">
+<path d="M246 238 l5 12 13 1 -10 8 3 13 -11-7 -11 7 3-13 -10-8 13-1Z"/>
+<path d="M661 238 l5 12 13 1 -10 8 3 13 -11-7 -11 7 3-13 -10-8 13-1Z"/>
+<circle cx="105" cy="105" r="4"/><circle cx="695" cy="105" r="4"/><circle cx="120" cy="455" r="3"/><circle cx="680" cy="455" r="3"/>
+</g>
+<rect x="282" y="40" width="236" height="480" rx="40" fill="#04120e" stroke="#a87f24" stroke-width="4"/>
+<g clip-path="url(#screen)">
+<rect x="292" y="52" width="216" height="456" fill="#0d2b24"/>
+<rect x="292" y="52" width="216" height="456" fill="url(#stars)" opacity=".65"/>
+<rect x="372" y="64" width="56" height="9" rx="4.5" fill="#04120e"/>
+<path d="M318 480 L318 230 Q318 145 400 92 Q482 145 482 230 L482 480" fill="none" stroke="#d4af37" stroke-width="2.5"/>
+<path d="M328 480 L328 235 Q328 158 400 108 Q472 158 472 235 L472 480" fill="none" stroke="#d4af37" stroke-opacity=".55"/>
+<path d="M421 132 C404 142 395 155 395 169 C395 184 405 194 418 198 C406 203 390 196 385 182 C380 167 390 149 408 140 C412 138 417 135 421 132Z" fill="url(#gold)"/>
+<path d="M432 145 l3 7 8 1 -6 5 2 8 -7-4 -7 4 2-8 -6-5 8-1Z" fill="#f2d98c"/>
+<text x="400" y="228" text-anchor="middle" font-family="Georgia,serif" font-size="12" letter-spacing="3" fill="#c9d8c5">UNDANGAN PERNIKAHAN</text>
+<g font-family="Georgia,serif" fill="#f7f0dc" text-anchor="middle">
+<text x="400" y="282" font-size="39">Zahra</text>
+<text x="400" y="316" font-size="24" fill="#d4af37">&amp;</text>
+<text x="400" y="360" font-size="39">Ilham</text>
+</g>
+<path d="M348 382 H452" stroke="#d4af37" stroke-width="2"/>
+<text x="400" y="408" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#c9d8c5">Minggu, 25 Juli 2027</text>
+<text x="400" y="432" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#c9d8c5">Kepada · Nama Tamu</text>
+<rect x="332" y="448" width="136" height="36" rx="18" fill="url(#gold)"/>
+<text x="400" y="471" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#2c1d00">Buka Undangan</text>
+</g>
+</svg>

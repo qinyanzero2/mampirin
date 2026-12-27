@@ -5,9 +5,11 @@ https://sekara.web.id/ dan dihosting gratis di GitHub Pages.
 
 ## Isi
 
-- `index.html` — katalog: empat tema, harga paket, cara pesan, tanya jawab
+- `index.html` — katalog: lima tema, harga paket, cara pesan, tanya jawab
 - `tema/elegan-emas-putih.html` — contoh undangan tema Elegan Emas Putih
   (Nadia & Fajar, data contoh)
+- `tema/islami-elegan.html` — contoh undangan tema Islami Elegan
+  (Zahra & Ilham, data contoh)
 - `tema/gen-z.html` — contoh undangan tema Gen Z (Raka & Nara, data contoh)
 - `tema/budaya-lokal.html` — contoh undangan tema Budaya Lokal adat Jawa
   (Sekar & Bagas, data contoh)

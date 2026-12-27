@@ -204,6 +204,27 @@ body.tema-elegan #music-toggle{background:#fffdf8;color:#43382c}
 body.tema-elegan .demo-note{background:#fff7e6}
 body.tema-elegan .btn-ghost{background:rgba(255,253,248,.75);color:#7a5a16;border-color:#d9b96a}
 
+/* Tema Islami Elegan */
+body.tema-islami{--inv-bg:#0d2b24;--inv-card:#12382f;--inv-text:#f7f0dc;--inv-muted:#c9d8c5;
+  --inv-accent:#d4af37;--inv-line:#245448;font-family:Georgia,"Times New Roman",serif}
+body.tema-islami #cover{background:
+  radial-gradient(circle at 15% 12%,rgba(212,175,55,.24) 0 42px,transparent 43px),
+  radial-gradient(circle at 85% 88%,rgba(212,175,55,.18) 0 56px,transparent 57px),
+  linear-gradient(165deg,#17463a,#071a15)}
+body.tema-islami #cover .inner{background:rgba(10,36,30,.72);border:1px solid #d4af37;
+  outline:1px solid rgba(212,175,55,.35);outline-offset:7px;border-radius:120px 120px 28px 28px;
+  padding:34px 28px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+body.tema-islami .bismillah{color:#f2d98c;font-size:1.25rem;margin:0 0 14px}
+body.tema-islami #cover h1{font-weight:500}
+body.tema-islami .btn-open{background:linear-gradient(135deg,#f2d98c,#c49a3d);color:#2c1d00}
+body.tema-islami .btn-ghost{background:rgba(18,56,47,.75);color:#f2d98c;border-color:#d4af37}
+body.tema-islami .couple .initial{background:linear-gradient(135deg,#f2d98c,#a87f24);color:#2c1d00}
+body.tema-islami .ornamen{color:var(--inv-accent);letter-spacing:.5em;margin:10px 0}
+body.tema-islami .event,body.tema-islami .couple .person,body.tema-islami .countdown .cell,
+body.tema-islami .gallery figure{box-shadow:0 10px 28px rgba(0,0,0,.22)}
+body.tema-islami form.rsvp input,body.tema-islami form.rsvp select,body.tema-islami form.rsvp textarea{background:#0a241e}
+body.tema-islami .demo-note{background:rgba(212,175,55,.12)}
+
 @media (max-width:560px){
   .btn-ghost{margin-left:0;margin-top:10px}
   .couple{grid-template-columns:1fr}
