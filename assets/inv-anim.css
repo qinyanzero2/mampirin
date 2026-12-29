@@ -1,0 +1,104 @@
+/* Animasi undangan SEKARA — lapisan efek saja, isi tidak berubah.
+   Ringan: CSS + JS vanilla, partikel sedikit, hormati reduced-motion. */
+
+/* ---------- Partikel melayang khas tema ---------- */
+.sekara-particles{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden}
+.sekara-particles span{position:absolute;top:-6vh;left:var(--x);font-size:var(--s);
+  color:var(--inv-accent);opacity:0;line-height:1;will-change:transform,opacity;
+  animation:sekara-fall var(--d) linear var(--delay) infinite}
+.sekara-particles.paused span{animation-play-state:paused}
+@keyframes sekara-fall{
+  0%{transform:translate3d(0,-6vh,0) rotate(0deg);opacity:0}
+  8%{opacity:var(--o)}
+  50%{transform:translate3d(var(--sway),52vh,0) rotate(160deg)}
+  92%{opacity:var(--o)}
+  100%{transform:translate3d(0,112vh,0) rotate(320deg);opacity:0}
+}
+body.tema-elegan .sekara-particles span{color:#c9a24d}
+body.tema-islami .sekara-particles span{color:#e8c96a}
+body.tema-budaya .sekara-particles span{color:#fff3d6}
+body.tema-chibi .sekara-particles span{color:#ff9ec2}
+body.tema-genz .sekara-particles span:nth-child(3n){color:#ff7aa2}
+body.tema-genz .sekara-particles span:nth-child(3n+1){color:#ffd93d}
+body.tema-genz .sekara-particles span:nth-child(3n+2){color:#4dd8ff}
+
+/* ---------- Ledakan hati/bintang saat diketuk & cover dibuka ---------- */
+.sekara-burst{position:fixed;z-index:70;pointer-events:none;line-height:1;
+  transform:translate(-50%,-50%);will-change:transform,opacity}
+
+/* ---------- Cover: masuk berurutan, nama berkilau, tombol berdenyut ---------- */
+#cover .inner>*{animation:sekara-rise .8s cubic-bezier(.2,.8,.25,1) both}
+#cover .inner>*:nth-child(1){animation-delay:.05s}
+#cover .inner>*:nth-child(2){animation-delay:.15s}
+#cover .inner>*:nth-child(3){animation-delay:.28s}
+#cover .inner>*:nth-child(4){animation-delay:.4s}
+#cover .inner>*:nth-child(5){animation-delay:.52s}
+#cover .inner>*:nth-child(6){animation-delay:.64s}
+#cover .inner>*:nth-child(7){animation-delay:.76s}
+#cover .inner>*:nth-child(n+8){animation-delay:.88s}
+@keyframes sekara-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+body.tema-genz #cover h1{animation:sekara-rise-genz .8s cubic-bezier(.2,.8,.25,1) .28s both,sekara-shine 3.2s ease-in-out 1.1s infinite}
+@keyframes sekara-rise-genz{from{opacity:0;transform:translateY(22px) rotate(-2deg)}to{opacity:1;transform:translateY(0) rotate(-2deg)}}
+#cover h1{animation:sekara-rise .8s cubic-bezier(.2,.8,.25,1) .28s both}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  #cover h1{background:linear-gradient(100deg,var(--inv-text) 35%,var(--inv-accent) 50%,var(--inv-text) 65%);
+    background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    animation:sekara-rise .8s cubic-bezier(.2,.8,.25,1) .28s both,sekara-shine 3.2s ease-in-out 1.1s infinite}
+  body.tema-genz #cover h1{animation:sekara-rise-genz .8s cubic-bezier(.2,.8,.25,1) .28s both,sekara-shine 3.2s ease-in-out 1.1s infinite}
+}
+@keyframes sekara-shine{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+body.tema-chibi #cover svg{animation:sekara-bob 2.6s ease-in-out infinite}
+@keyframes sekara-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+body.tema-genz #cover .sticker{animation:sekara-pop .7s cubic-bezier(.2,1.6,.4,1) .1s both}
+@keyframes sekara-pop{from{opacity:0;transform:rotate(-14deg) scale(.4)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
+#open-invitation{position:relative;overflow:hidden;animation:sekara-pulse 2.2s ease-in-out 1.4s infinite}
+#open-invitation::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-20deg);animation:sekara-sweep 2.8s ease-in-out 1.6s infinite}
+@keyframes sekara-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes sekara-sweep{0%,55%{left:-70%}90%,100%{left:130%}}
+/* Cover membuka seperti tirai naik melengkung */
+#cover{transition:opacity .9s ease,transform .9s cubic-bezier(.6,.05,.3,1),border-radius .9s ease}
+#cover.opened{opacity:0;transform:translateY(-102%);border-radius:0 0 50% 50%/0 0 90px 90px;pointer-events:none}
+
+/* ---------- Bagian muncul saat di-scroll ---------- */
+.inv section.reveal{opacity:0;transform:translateY(34px);
+  transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.25,1)}
+.inv section.reveal.in{opacity:1;transform:translateY(0)}
+.inv section.reveal h2{position:relative}
+.inv section.reveal h2::after{content:"";display:block;height:3px;width:0;margin:10px auto 0;
+  border-radius:99px;background:linear-gradient(90deg,transparent,var(--inv-accent),transparent);
+  transition:width .9s ease .25s}
+.inv section.reveal.in h2::after{width:110px}
+
+/* ---------- Countdown pop, galeri hidup, tombol kenyal ---------- */
+.countdown .num{display:inline-block}
+.countdown .num.pop{animation:sekara-num-pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes sekara-num-pop{0%{transform:scale(1.35)}100%{transform:scale(1)}}
+.gallery figure{transition:transform .35s ease,box-shadow .35s ease}
+.gallery figure:hover,.gallery figure:active{transform:translateY(-4px) rotate(0deg) scale(1.02)}
+.gallery .art svg{animation:sekara-kenburns 7s ease-in-out infinite alternate}
+@keyframes sekara-kenburns{from{transform:scale(1)}to{transform:scale(1.09) rotate(1deg)}}
+.inv .btn:active{transform:scale(.94)}
+body.tema-chibi .btn{transition:transform .18s cubic-bezier(.2,1.8,.4,1)}
+.couple .amp{animation:sekara-heartbeat 1.8s ease-in-out infinite}
+@keyframes sekara-heartbeat{0%,100%{transform:scale(1)}18%{transform:scale(1.22)}36%{transform:scale(1)}54%{transform:scale(1.14)}}
+
+/* ---------- Tombol musik berdenyut saat nyala ---------- */
+#music-toggle::before{content:"♪ "}
+#music-toggle[aria-pressed="true"]{animation:sekara-music-pulse 1.6s ease-in-out infinite}
+@keyframes sekara-music-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,184,107,.45)}
+  50%{box-shadow:0 0 0 10px rgba(255,184,107,0)}}
+
+/* ---------- Hormati yang tidak mau gerak ---------- */
+@media (prefers-reduced-motion:reduce){
+  .sekara-particles{display:none}
+  #cover .inner>*,#cover h1,body.tema-chibi #cover svg,body.tema-genz #cover .sticker,
+  #open-invitation,#open-invitation::after,.gallery .art svg,.couple .amp,
+  #music-toggle[aria-pressed="true"]{animation:none}
+  #cover h1{-webkit-text-fill-color:currentColor;color:var(--inv-text);background:none}
+  #cover{transition:none}
+  .inv section.reveal{opacity:1;transform:none;transition:none}
+  .inv section.reveal h2::after{width:110px;transition:none}
+}
