@@ -4,60 +4,97 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) return; // isi tetap lengkap, tanpa gerak otomatis
 
-  // ---------- Partikel khas tema ----------
-  var glyphs = ["♥", "✦"];
-  if (document.body.classList.contains("tema-elegan")) glyphs = ["❀", "✦", "❀"];
-  else if (document.body.classList.contains("tema-islami")) glyphs = ["✦", "✧", "✦"];
-  else if (document.body.classList.contains("tema-budaya")) glyphs = ["❀", "✿", "❀"];
-  else if (document.body.classList.contains("tema-chibi")) glyphs = ["♥", "♡", "♥"];
-  else if (document.body.classList.contains("tema-genz")) glyphs = ["★", "♥", "✦"];
-
-  var layer = document.createElement("div");
-  layer.className = "sekara-particles";
-  layer.setAttribute("aria-hidden", "true");
-  var COUNT = 18;
-  for (var i = 0; i < COUNT; i++) {
-    var p = document.createElement("span");
-    p.textContent = glyphs[i % glyphs.length];
-    p.style.setProperty("--x", (Math.random() * 96 + 1) + "vw");
-    p.style.setProperty("--s", (14 + Math.random() * 18) + "px");
-    p.style.setProperty("--d", (11 + Math.random() * 9) + "s");
-    p.style.setProperty("--delay", (-Math.random() * 18) + "s");
-    p.style.setProperty("--sway", (Math.random() * 70 - 35) + "px");
-    p.style.setProperty("--o", (0.55 + Math.random() * 0.4).toFixed(2));
-    layer.appendChild(p);
-  }
-  document.body.appendChild(layer);
-  document.addEventListener("visibilitychange", function () {
-    layer.classList.toggle("paused", document.hidden);
+  // ---------- Partikel canvas khas tema ----------
+  // Bentuk kelopak/hati/bunga/bintang diadaptasi dari paket Claude
+  // (paket-animasi-sekara), digabung ke animasi yang sudah live.
+  var THEMES = {
+    "tema-elegan": { colors: ["#ffffff", "#f3e3b0", "#c9a24d"], shape: "petal" },
+    "tema-islami": { colors: ["#e9c86a", "#fff3c4", "#d4af37"], shape: "star8" },
+    "tema-genz": { colors: ["#ff4fa3", "#43e8ff", "#ffe34d", "#a6ff4d"], shape: "star" },
+    "tema-budaya": { colors: ["#fffdf2", "#f1e7c6", "#d4af37"], shape: "flower" },
+    "tema-chibi": { colors: ["#ff6fa5", "#ff9ec4", "#b9a4ff", "#8fe3c8"], shape: "heart" }
+  };
+  var theme = THEMES["tema-elegan"];
+  Object.keys(THEMES).forEach(function (k) {
+    if (document.body.classList.contains(k)) theme = THEMES[k];
   });
 
-  // ---------- Ledakan kecil ----------
-  function burst(x, y, count, big) {
-    for (var j = 0; j < count; j++) {
-      var el = document.createElement("span");
-      el.className = "sekara-burst";
-      el.setAttribute("aria-hidden", "true");
-      el.textContent = glyphs[j % glyphs.length];
-      el.style.left = x + "px";
-      el.style.top = y + "px";
-      el.style.fontSize = ((big ? 16 : 12) + Math.random() * (big ? 18 : 10)) + "px";
-      el.style.color = getComputedStyle(document.body).getPropertyValue("--inv-accent") || "#ffb86b";
-      document.body.appendChild(el);
-      var angle = Math.random() * Math.PI * 2;
-      var dist = (big ? 90 : 55) + Math.random() * (big ? 130 : 70);
-      var dx = Math.cos(angle) * dist;
-      var dy = Math.sin(angle) * dist - (big ? 70 : 40);
-      var anim = el.animate([
-        { transform: "translate(-50%,-50%) scale(.4) rotate(0deg)", opacity: 1 },
-        { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(1.15) rotate(" + (Math.random() * 220 - 110) + "deg)", opacity: 0 }
-      ], { duration: (big ? 1300 : 900) + Math.random() * 500, easing: "cubic-bezier(.15,.8,.3,1)" });
-      (function (node, a) {
-        a.onfinish = function () { node.remove(); };
-        setTimeout(function () { node.remove(); }, 2200);
-      })(el, anim);
+  var canvas = document.createElement("canvas");
+  canvas.className = "sekara-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+  document.body.appendChild(canvas);
+  var ctx = canvas.getContext("2d");
+  var W = 0, H = 0, parts = [], raf = 0, last = 0;
+  function size() {
+    var d = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * d; canvas.height = H * d;
+    if (ctx) ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  size();
+  window.addEventListener("resize", size);
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function drawShape(shape, r) {
+    ctx.beginPath();
+    if (shape === "petal") ctx.ellipse(0, 0, r, r * 0.55, 0, 0, 7);
+    else if (shape === "heart") {
+      ctx.moveTo(0, r * 0.8);
+      ctx.bezierCurveTo(-r * 1.6, -r * 0.2, -r * 0.6, -r * 1.3, 0, -r * 0.4);
+      ctx.bezierCurveTo(r * 0.6, -r * 1.3, r * 1.6, -r * 0.2, 0, r * 0.8);
+    } else if (shape === "flower") {
+      for (var i = 0; i < 5; i++) {
+        var a = i * 1.2566;
+        ctx.moveTo(0, 0);
+        ctx.ellipse(Math.cos(a) * r * 0.55, Math.sin(a) * r * 0.55, r * 0.55, r * 0.3, a, 0, 7);
+      }
+    } else {
+      var n = shape === "star8" ? 16 : 10;
+      for (var j = 0; j < n; j++) {
+        var ang = j * 6.2832 / n, q = j % 2 ? r * 0.45 : r;
+        ctx.lineTo(Math.cos(ang) * q, Math.sin(ang) * q);
+      }
+    }
+    ctx.fill();
+  }
+  function add(part) { if (parts.length < 90) { parts.push(part); run(); } }
+  function ambient(y) {
+    add({ x: rnd(0, W), y: y, vx: rnd(-0.25, 0.25), vy: rnd(0.3, 0.75),
+      r: rnd(5, 9), a: rnd(0, 6.28), va: rnd(-0.02, 0.02),
+      c: theme.colors[parts.length % theme.colors.length],
+      life: Infinity, al: rnd(0.5, 0.85) });
+  }
+  function burst(px, py, count, big) {
+    if (!ctx) return;
+    for (var i = 0; i < count; i++) {
+      var ang = rnd(0, 6.28), sp = rnd(1, big ? 6 : 3.5);
+      add({ x: px, y: py, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 1.5,
+        g: 0.07, r: rnd(4, big ? 9 : 7), a: 0, va: rnd(-0.1, 0.1),
+        c: theme.colors[i % theme.colors.length], life: 75, al: 0.95 });
     }
   }
+  function frame(now) {
+    var k = Math.min((now - last) / 16.7 || 1, 3);
+    last = now;
+    ctx.clearRect(0, 0, W, H);
+    parts = parts.filter(function (p) {
+      p.vy += (p.g || 0) * k; p.x += p.vx * k; p.y += p.vy * k;
+      p.a += p.va * k; p.life -= k;
+      if (p.life === Infinity && p.y > H + 12) { p.y = -12; p.x = rnd(0, W); }
+      if (p.life <= 0) return false;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
+      ctx.globalAlpha = p.al * Math.min(1, p.life / 20);
+      ctx.fillStyle = p.c; drawShape(theme.shape, p.r); ctx.restore();
+      return true;
+    });
+    raf = parts.length ? requestAnimationFrame(frame) : 0;
+  }
+  function run() {
+    if (ctx && !raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else run();
+  });
+  if (ctx) for (var n = 0; n < 18; n++) ambient(rnd(0, H));
 
   // Ketuk di mana saja (selain kolom isian) keluar hati/bintang
   var lastTap = 0;

@@ -22,6 +22,8 @@ body.tema-genz .sekara-particles span:nth-child(3n){color:#ff7aa2}
 body.tema-genz .sekara-particles span:nth-child(3n+1){color:#ffd93d}
 body.tema-genz .sekara-particles span:nth-child(3n+2){color:#4dd8ff}
 
+.sekara-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}
+
 /* ---------- Ledakan hati/bintang saat diketuk & cover dibuka ---------- */
 .sekara-burst{position:fixed;z-index:70;pointer-events:none;line-height:1;
   transform:translate(-50%,-50%);will-change:transform,opacity}
