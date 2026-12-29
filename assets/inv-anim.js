@@ -15,16 +15,16 @@
   var layer = document.createElement("div");
   layer.className = "sekara-particles";
   layer.setAttribute("aria-hidden", "true");
-  var COUNT = 16;
+  var COUNT = 18;
   for (var i = 0; i < COUNT; i++) {
     var p = document.createElement("span");
     p.textContent = glyphs[i % glyphs.length];
     p.style.setProperty("--x", (Math.random() * 96 + 1) + "vw");
-    p.style.setProperty("--s", (11 + Math.random() * 15) + "px");
+    p.style.setProperty("--s", (14 + Math.random() * 18) + "px");
     p.style.setProperty("--d", (11 + Math.random() * 9) + "s");
     p.style.setProperty("--delay", (-Math.random() * 18) + "s");
     p.style.setProperty("--sway", (Math.random() * 70 - 35) + "px");
-    p.style.setProperty("--o", (0.35 + Math.random() * 0.4).toFixed(2));
+    p.style.setProperty("--o", (0.55 + Math.random() * 0.4).toFixed(2));
     layer.appendChild(p);
   }
   document.body.appendChild(layer);

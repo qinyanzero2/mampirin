@@ -3,7 +3,7 @@
 
 /* ---------- Partikel melayang khas tema ---------- */
 .sekara-particles{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden}
-.sekara-particles span{position:absolute;top:-6vh;left:var(--x);font-size:var(--s);
+.sekara-particles span{position:absolute;text-shadow:0 2px 10px rgba(0,0,0,.18);top:-6vh;left:var(--x);font-size:var(--s);
   color:var(--inv-accent);opacity:0;line-height:1;will-change:transform,opacity;
   animation:sekara-fall var(--d) linear var(--delay) infinite}
 .sekara-particles.paused span{animation-play-state:paused}
@@ -17,7 +17,7 @@
 body.tema-elegan .sekara-particles span{color:#c9a24d}
 body.tema-islami .sekara-particles span{color:#e8c96a}
 body.tema-budaya .sekara-particles span{color:#fff3d6}
-body.tema-chibi .sekara-particles span{color:#ff9ec2}
+body.tema-chibi .sekara-particles span{color:#ff6fa5;text-shadow:0 2px 10px rgba(255,111,165,.45)}
 body.tema-genz .sekara-particles span:nth-child(3n){color:#ff7aa2}
 body.tema-genz .sekara-particles span:nth-child(3n+1){color:#ffd93d}
 body.tema-genz .sekara-particles span:nth-child(3n+2){color:#4dd8ff}
