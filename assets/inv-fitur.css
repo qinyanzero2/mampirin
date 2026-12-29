@@ -1,0 +1,35 @@
+/* SEKARA fitur demo */
+.inv{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.sk-kal{display:inline-block;margin-top:8px}
+.sk-cerita ol{list-style:none;margin:24px auto 0;padding:0;max-width:420px;text-align:left;position:relative}
+.sk-cerita ol::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:currentColor;opacity:.35;transform-origin:top;transition:transform 1.5s ease}
+.sk-cerita li{position:relative;padding:0 0 22px 36px}
+.sk-cerita li::before{content:"";position:absolute;left:2px;top:5px;width:14px;height:14px;border-radius:50%;background:currentColor;transition:transform .4s cubic-bezier(.3,1.8,.5,1) calc(var(--i)*.5s + .2s)}
+.sk-cerita h3,.sk-cerita li p{margin:0 0 4px}
+.sk-cerita ol.tunggu:not(.gambar)::before{transform:scaleY(0)}
+.sk-cerita ol.tunggu:not(.gambar) li::before{transform:scale(0)}
+.gallery figure{cursor:zoom-in}
+.sk-lb{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.93);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.sk-lb[hidden]{display:none}
+.sk-lb-art{width:min(92vw,640px)}
+.sk-lb-art .art{height:56vh;display:flex;align-items:center;justify-content:center;border-radius:14px}
+.sk-lb-art svg{width:70%;height:auto;max-height:80%}
+.sk-lb-art img{max-width:100%;max-height:70vh}
+.sk-lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid #fff6;background:#0009;color:#fff;font-size:1.5rem;cursor:pointer}
+.sk-lb .sk-x{right:14px;top:calc(14px + env(safe-area-inset-top,0px))}
+.sk-lb .sk-prev,.sk-lb .sk-next{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.sk-lb .sk-prev{left:24px}.sk-lb .sk-next{right:24px}
+.sk-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;width:min(94vw,400px);background:var(--inv-card,#fff);border:1px solid var(--inv-line,#ccc);border-radius:18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.sk-nav button{flex:1;background:none;border:0;color:inherit;padding:8px 0;cursor:pointer;line-height:1.3}
+.sk-nav span,.sk-nav small{display:block}
+.sk-nav .aktif span{animation:sk-pantul .5s}
+@keyframes sk-pantul{40%{transform:translateY(-7px)}70%{transform:translateY(2px)}}
+.inv section{scroll-margin-top:12px}
+.inv #music-toggle{bottom:calc(82px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px}
+.inv #toast{bottom:calc(142px + env(safe-area-inset-bottom,0px))}
+.inv #music-toggle::before{content:"";width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#d4af37 0 3px,#222 4px 6px,#555 7px,#111 8px)}
+.inv #music-toggle[aria-pressed="true"]::before{background:radial-gradient(circle,#d4af37 0 3px,transparent 4px),conic-gradient(#111,#777,#111,#111,#777,#111);animation:sk-putar 2s linear infinite}
+.inv #music-toggle[aria-pressed="true"]::after{content:"";width:3px;height:6px;margin-right:10px;background:currentColor;box-shadow:5px 0 currentColor,10px 0 currentColor;animation:sk-eq .7s ease-in-out infinite alternate;transform-origin:bottom}
+@keyframes sk-putar{to{transform:rotate(360deg)}}
+@keyframes sk-eq{to{transform:scaleY(2.2)}}
+@media (prefers-reduced-motion:reduce){.sk-nav .aktif span,.inv #music-toggle::before,.inv #music-toggle::after{animation:none!important}.sk-cerita ol::before,.sk-cerita li::before{transition:none}}
