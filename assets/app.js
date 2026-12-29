@@ -127,49 +127,36 @@
     });
   }
 
-  // ---------- Musik kotak musik sederhana (dibuat di browser) ----------
-  var audioCtx = null;
-  var musicTimer = null;
+  // ---------- Musik per tema (Pixabay Content License) ----------
+  var musikTema = {
+    "tema-elegan": "../assets/musik-elegan.mp3",
+    "tema-islami": "../assets/musik-islami.mp3",
+    "tema-genz": "../assets/musik-genz.mp3",
+    "tema-budaya": "../assets/musik-budaya.mp3",
+    "tema-chibi": "../assets/musik-chibi.mp3"
+  };
+  var musikFile = null;
+  Object.keys(musikTema).forEach(function (k) {
+    if (document.body.classList.contains(k)) musikFile = musikTema[k];
+  });
+  var audio = musikFile ? new Audio(musikFile) : null;
+  if (audio) { audio.loop = true; audio.volume = 0.55; audio.preload = "auto"; }
   var musicOn = false;
-  var melody = [523.25, 659.25, 783.99, 659.25, 880.0, 783.99, 659.25, 587.33, 523.25, 587.33, 659.25, 587.33, 523.25, 0, 0, 0];
-  function playNote(freq, when) {
-    if (!freq) return;
-    var osc = audioCtx.createOscillator();
-    var gain = audioCtx.createGain();
-    osc.type = "sine";
-    osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.0001, when);
-    gain.gain.exponentialRampToValueAtTime(0.12, when + 0.03);
-    gain.gain.exponentialRampToValueAtTime(0.0001, when + 0.9);
-    osc.connect(gain).connect(audioCtx.destination);
-    osc.start(when);
-    osc.stop(when + 1);
-  }
-  function scheduleLoop() {
-    if (!musicOn || !audioCtx) return;
-    var start = audioCtx.currentTime + 0.05;
-    melody.forEach(function (freq, i) { playNote(freq, start + i * 0.42); });
-    musicTimer = setTimeout(scheduleLoop, melody.length * 420 + 600);
-  }
   function startMusic() {
     var btn = document.getElementById("music-toggle");
-    if (!btn) return;
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === "suspended") audioCtx.resume();
+    if (!btn || !audio) return;
+    audio.play().then(function () {
       musicOn = true;
       btn.textContent = "Musik: nyala";
       btn.setAttribute("aria-pressed", "true");
-      clearTimeout(musicTimer);
-      scheduleLoop();
-    } catch (e) { /* browser tidak mendukung, abaikan */ }
+    }).catch(function () { /* browser menolak autoplay, tamu bisa ketuk tombol musik */ });
   }
   var musicBtn = document.getElementById("music-toggle");
   if (musicBtn) {
     musicBtn.addEventListener("click", function () {
-      if (musicOn) {
+      if (musicOn && audio) {
+        audio.pause();
         musicOn = false;
-        clearTimeout(musicTimer);
         musicBtn.textContent = "Musik: mati";
         musicBtn.setAttribute("aria-pressed", "false");
       } else {
