@@ -140,7 +140,7 @@
     if (document.body.classList.contains(k)) musikFile = musikTema[k];
   });
   var audio = musikFile ? new Audio(musikFile) : null;
-  if (audio) { audio.loop = true; audio.volume = 0.55; audio.preload = "auto"; }
+  if (audio) { audio.loop = true; audio.volume = 1; audio.preload = "auto"; }
   var musicOn = false;
   function startMusic() {
     var btn = document.getElementById("music-toggle");
